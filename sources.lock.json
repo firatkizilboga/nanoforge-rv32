@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "verified_on": "2026-10-21",
+  "status": "Initial source baseline; not build- or boot-validated",
+  "repositories": [
+    {
+      "name": "nuttx",
+      "url": "https://github.com/apache/nuttx.git",
+      "path": "os/nuttx",
+      "revision": "2b5c0de5e933281c209f954a63b99cf10c132346",
+      "reference": "nuttx-13.1.0",
+      "python_package": false,
+      "recursive": false
+    },
+    {
+      "name": "nuttx-apps",
+      "url": "https://github.com/apache/nuttx-apps.git",
+      "path": "os/apps",
+      "revision": "3c772ea35b9245972e18999828f7b533e6fc57cc",
+      "reference": "nuttx-13.1.0",
+      "python_package": false,
+      "recursive": false
+    },
+    {
+      "name": "migen",
+      "url": "https://github.com/m-labs/migen.git",
+      "path": "third_party/migen",
+      "revision": "4c2ae8dfeea37f235b52acb8166f12acaaae4f7c",
+      "reference": "LiteX setup's Migen revision",
+      "python_package": true,
+      "recursive": false
+    },
+    {
+      "name": "litex",
+      "url": "https://github.com/enjoy-digital/litex.git",
+      "path": "third_party/litex",
+      "revision": "b6ae9e0b227354aecffef5339d3e946f2395ac09",
+      "reference": "2026.08",
+      "python_package": true,
+      "recursive": false
+    },
+    {
+      "name": "litex-boards",
+      "url": "https://github.com/litex-hub/litex-boards.git",
+      "path": "third_party/litex-boards",
+      "revision": "e4307929c38a7d698c96c9a741af08ab1f2c183d",
+      "reference": "2026.08",
+      "python_package": true,
+      "recursive": false
+    },
+    {
+      "name": "litedram",
+      "url": "https://github.com/enjoy-digital/litedram.git",
+      "path": "third_party/litedram",
+      "revision": "c454a440ca94afd57bca148a0ba2af491325f0e6",
+      "reference": "2026.08",
+      "python_package": true,
+      "recursive": false
+    },
+    {
+      "name": "litesdcard",
+      "url": "https://github.com/enjoy-digital/litesdcard.git",
+      "path": "third_party/litesdcard",
+      "revision": "17718d9258ac2dd62ac23e2eecd7ac613a050986",
+      "reference": "2026.08",
+      "python_package": true,
+      "recursive": false
+    },
+    {
+      "name": "litespi",
+      "url": "https://github.com/litex-hub/litespi.git",
+      "path": "third_party/litespi",
+      "revision": "1efda7b0ffe48068239e9a3b559d29c94c83fcf2",
+      "reference": "2026.08",
+      "python_package": true,
+      "recursive": false
+    },
+    {
+      "name": "pythondata-cpu-vexriscv-smp",
+      "url": "https://github.com/litex-hub/pythondata-cpu-vexriscv_smp.git",
+      "path": "third_party/pythondata-cpu-vexriscv-smp",
+      "revision": "0b753ec77b18da33a056ff77c5b100309cfe6b59",
+      "reference": "master snapshot",
+      "python_package": true,
+      "recursive": true
+    },
+    {
+      "name": "pythondata-software-compiler_rt",
+      "url": "https://github.com/litex-hub/pythondata-software-compiler_rt.git",
+      "path": "third_party/pythondata-software-compiler_rt",
+      "revision": "6eb76609c9627bf26635e57c63fb22cda7115887",
+      "reference": "master snapshot",
+      "python_package": true,
+      "recursive": false
+    },
+    {
+      "name": "pythondata-software-picolibc",
+      "url": "https://github.com/litex-hub/pythondata-software-picolibc.git",
+      "path": "third_party/pythondata-software-picolibc",
+      "revision": "6a13ccce7c575b32c102dd9dc52178505b81fe39",
+      "reference": "master snapshot",
+      "python_package": true,
+      "recursive": true
+    },
+    {
+      "name": "opensbi",
+      "url": "https://github.com/litex-hub/opensbi.git",
+      "path": "third_party/opensbi",
+      "revision": "a9ce3ada56574fcdb5befae0395f2f3d33134f81",
+      "reference": "0.8-linux-on-litex-vexriscv",
+      "python_package": false,
+      "recursive": false
+    }
+  ]
+}

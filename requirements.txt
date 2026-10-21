@@ -1,0 +1,6 @@
+# Host tools only. Upstream HDL packages are installed from sources.lock.json
+# checkouts by tools/setup_environment.py. This is not a transitive package lock.
+kconfiglib==14.1.0
+pyelftools
+meson
+ninja

@@ -1,0 +1,25 @@
+# Host/editor files
+.DS_Store
+*~
+*.swp
+*.swo
+
+# Local environments and generated outputs
+.venv/
+__pycache__/
+*.py[cod]
+/build/
+/dist/
+/downloads/
+/toolchains/
+/logs/
+
+# Upstream checkouts are described by sources.lock.json.
+/os/nuttx/
+/os/apps/
+/third_party/
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
