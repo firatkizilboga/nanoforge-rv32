@@ -1,0 +1,83 @@
+diff --git a/arch/risc-v/src/common/riscv_addrenv.c b/arch/risc-v/src/common/riscv_addrenv.c
+index 022abfeb..df391188 100644
+--- a/arch/risc-v/src/common/riscv_addrenv.c
++++ b/arch/risc-v/src/common/riscv_addrenv.c
+@@ -546,6 +546,17 @@ int up_addrenv_destroy(arch_addrenv_t *addrenv)
+       i = (ARCH_SPGTS < 2) ? vaddr / pgsize : 0;
+       for (; i < ENTRIES_PER_PGT; i++, vaddr += pgsize)
+         {
++          /* With two-level translation ptprev is the root table.  Entries
++           * copied from the kernel root reference shared supervisor tables
++           * (or large I/O leaves), not pages owned by this environment.
++           */
++
++          if (ARCH_SPGTS == 1 &&
++              ptprev[i] == ((uintptr_t *)g_kernel_mappings)[i])
++            {
++              continue;
++            }
++
+           ptlast = (uintptr_t *)riscv_pgvaddr(mmu_pte_to_paddr(ptprev[i]));
+           if (ptlast)
+             {
+diff --git a/arch/risc-v/src/litex/litex_mm_init.c b/arch/risc-v/src/litex/litex_mm_init.c
+index bfbedbbd..122347d4 100644
+--- a/arch/risc-v/src/litex/litex_mm_init.c
++++ b/arch/risc-v/src/litex/litex_mm_init.c
+@@ -163,16 +163,11 @@ static void map_region(uintptr_t paddr, uintptr_t vaddr, size_t size,
+ {
+   uintptr_t endaddr;
+   uintptr_t pbase;
+-  int npages;
+-  int i;
+   int j;
+ 
+-  /* How many pages */
+-
+-  npages = (size + RV_MMU_PAGE_MASK) >> RV_MMU_PAGE_SHIFT;
+   endaddr = vaddr + size;
+ 
+-  for (i = 0; i < npages; i += RV_MMU_PAGE_ENTRIES)
++  while (vaddr < endaddr)
+     {
+       /* See if a L2 mapping exists ? */
+ 
+@@ -191,9 +186,12 @@ static void map_region(uintptr_t paddr, uintptr_t vaddr, size_t size,
+                   KMM_SPBASE_IDX, KMM_SPBASE, pbase, vaddr, MMU_UPGT_FLAGS);
+         }
+ 
+-      /* Then add the L2 mappings */
++      /* Stop at this L2 table's boundary before selecting the next table.
++       * A region need not start on a 4 MiB Sv32 boundary.
++       */
+ 
+-      for (j = 0; j < RV_MMU_PAGE_ENTRIES && vaddr < endaddr; j++)
++      for (j = (vaddr >> RV_MMU_PAGE_SHIFT) & (RV_MMU_PAGE_ENTRIES - 1);
++           j < RV_MMU_PAGE_ENTRIES && vaddr < endaddr; j++)
+         {
+           mmu_ln_setentry(KMM_PBASE_IDX, pbase, paddr, vaddr, mmuflags);
+           paddr += KMM_PAGE_SIZE;
+@@ -241,6 +239,23 @@ void litex_kernel_mappings(void)
+ 
+   binfo("map the page pool\n");
+   map_region(PGPOOL_START, PGPOOL_START, PGPOOL_SIZE, MMU_KDATA_FLAGS);
++
++  /* Board-reserved images must stay accessible without entering a heap. */
++
++#ifdef LITEX_BOARD_ROMFS_START
++  map_region(LITEX_BOARD_ROMFS_START, LITEX_BOARD_ROMFS_START,
++             LITEX_BOARD_ROMFS_SIZE, MMU_KDATA_FLAGS & ~PTE_W);
++#endif
++
++#ifdef LITEX_BOARD_FDT_START
++  map_region(LITEX_BOARD_FDT_START, LITEX_BOARD_FDT_START,
++             LITEX_BOARD_FDT_SIZE, MMU_KDATA_FLAGS & ~PTE_W);
++#endif
++
++#ifdef LITEX_BOARD_FB_START
++  map_region(LITEX_BOARD_FB_START, LITEX_BOARD_FB_START,
++             LITEX_BOARD_FB_SIZE, MMU_KDATA_FLAGS);
++#endif
+ }
+ 
+ /****************************************************************************

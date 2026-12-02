@@ -1,0 +1,55 @@
+From: chip project
+Subject: [PATCH] nxwm: serialize mouse state updates and start the native shell
+
+Queue immutable mouse samples, then update and poll widgets together in the
+desktop worker. Otherwise later listener samples can erase press/release flags
+before deferred pollEvents runs. Do not queue another poll from that worker.
+Start native NuttShell as the initial application so keys have a terminal target.
+
+diff --git a/graphics/nxwidgets/src/ccallback.cxx b/graphics/nxwidgets/src/ccallback.cxx
+--- a/graphics/nxwidgets/src/ccallback.cxx
++++ b/graphics/nxwidgets/src/ccallback.cxx
+@@ -39,3 +39,4 @@
+ #include <nuttx/debug.h>
+ #include <chip_input_trace.h>
++#include <chip_ui_worker.h>
+ 
+@@ -235,3 +236,8 @@ void CCallback::newMouseEvent(NXHANDLE hwnd,
+-  This->m_widgetControl->newMouseEvent(pos, buttons);
++  int result = chip_ui_mouse(This->m_widgetControl, pos->x, pos->y,
++                            buttons, (uintptr_t)hwnd);
++  if (result < 0)
++    {
++      chip_trace_record(CHIP_TRACE_ERROR, result, 0, -1, (uintptr_t)hwnd);
++    }
+ }
+ #endif /* CONFIG_NX_XYINPUT */
+diff --git a/graphics/nxwm/src/cwindowmessenger.cxx b/graphics/nxwm/src/cwindowmessenger.cxx
+--- a/graphics/nxwm/src/cwindowmessenger.cxx
++++ b/graphics/nxwm/src/cwindowmessenger.cxx
+@@ -85,3 +85,7 @@ void CWindowMessenger::handleMouseEvent(FAR const struct nxgl_point_s *pos,
+ {
++  // Mouse samples are already updated and polled together by this worker.
++  // Re-queueing a poll here would reintroduce stale/shared event state.
++  if (chip_ui_is_worker()) return;
++
+   // The logic path here is tortuous but flexible:
+   //
+diff --git a/graphics/nxwm/src/nxwm_main.cxx b/graphics/nxwm/src/nxwm_main.cxx
+--- a/graphics/nxwm/src/nxwm_main.cxx
++++ b/graphics/nxwm/src/nxwm_main.cxx
+@@ -415,6 +415,14 @@ static bool createNxTerm(void)
+       return false;
+     }
+ 
++  // Keep the launcher entry, and start one native terminal in the foreground.
++  NxWM::IApplication *initial = console->create();
++  if (!initial || !g_nxwmtest.taskbar->startApplication(initial, false))
++    {
++      printf("createNxTerm: ERROR: Failed to autostart NuttShell\n");
++      return false;
++    }
++
+   return true;
+ }
+ #endif

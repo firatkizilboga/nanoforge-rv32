@@ -1,0 +1,29 @@
+From: chip project
+Subject: [PATCH] nxwidgets: trace keyboard window selection and terminal routing
+
+Counters only, printed by the project health task outside the listener.
+
+diff --git a/graphics/nxwidgets/src/ccallback.cxx b/graphics/nxwidgets/src/ccallback.cxx
+--- a/graphics/nxwidgets/src/ccallback.cxx
++++ b/graphics/nxwidgets/src/ccallback.cxx
+@@ -257,3 +257,6 @@ void CCallback::newKeyboardEvent(NXHANDLE hwnd, uint8_t nCh,
+   CCallback *This = (CCallback *)arg;
+ 
++  chip_trace_record(CHIP_TRACE_KEY_WINDOW, nCh, nCh ? str[0] : 0,
++                    -1, (uintptr_t)hwnd);
++
+ #ifdef CONFIG_NXTERM_NXKBDIN
+@@ -278,3 +281,7 @@ void CCallback::newKeyboardEvent(NXHANDLE hwnd, uint8_t nCh,
+-      boardctl(BOARDIOC_NXTERM_IOCTL, (uintptr_t)&iocargs);
++      chip_trace_record(CHIP_TRACE_KEY_TERM, nCh, 0, -1, (uintptr_t)This->m_nxterm);
++      if (boardctl(BOARDIOC_NXTERM_IOCTL, (uintptr_t)&iocargs) < 0)
++        {
++          chip_trace_record(CHIP_TRACE_KEY_IOCTL_ERROR, errno, 0, -1, 0);
++        }
+     }
+   else
+@@ -285,3 +293,4 @@ void CCallback::newKeyboardEvent(NXHANDLE hwnd, uint8_t nCh,
+     {
+       // Just forward the callback to the CWidgetControl::newKeyboardEvent method
++      chip_trace_record(CHIP_TRACE_KEY_WIDGET, nCh, 0, -1, (uintptr_t)hwnd);
+ 

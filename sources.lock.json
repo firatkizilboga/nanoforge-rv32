@@ -110,6 +110,24 @@
       "reference": "0.8-linux-on-litex-vexriscv",
       "python_package": false,
       "recursive": false
+    },
+    {
+      "name": "nuttx-libfdt",
+      "url": "https://github.com/dgibson/dtc.git",
+      "path": "os/nuttx/libs/libc/fdt/dtc",
+      "revision": "039a99414e778332d8f9c04cbd3072e1dcc62798",
+      "reference": "v1.7.0; matches NuttX CONFIG_LIBC_FDT_DTC_VERSION",
+      "python_package": false,
+      "recursive": false
+    },
+    {
+      "name": "micropython",
+      "url": "https://github.com/micropython/micropython.git",
+      "path": "third_party/micropython",
+      "revision": "0fd6c573ea815774668bbb16b8e197c8822368b2",
+      "reference": "v1.29.0; embed port for a NuttX userspace application",
+      "python_package": false,
+      "recursive": false
     }
   ]
 }

@@ -19,7 +19,7 @@ if [ ! -x "$chip_java_prefix/libexec/openjdk.jdk/Contents/Home/bin/java" ]; then
 fi
 export JAVA_HOME="$chip_java_prefix/libexec/openjdk.jdk/Contents/Home"
 chip_make_prefix="$(brew --prefix make)" || return 1
-export PATH="$chip_project_root/toolchains/riscv/bin:$chip_project_root/toolchains/oss-cad-suite/bin:$chip_project_root/toolchains/sbt/bin:$chip_make_prefix/libexec/gnubin:$JAVA_HOME/bin:$PATH"
+export PATH="$chip_project_root/toolchains/riscv/bin:$chip_project_root/toolchains/host/bin:$chip_project_root/toolchains/oss-cad-suite/bin:$chip_project_root/toolchains/sbt/bin:$chip_make_prefix/libexec/gnubin:$JAVA_HOME/bin:$PATH:$chip_project_root/tools/compat"
 # Activate last so the project's Python takes priority over the CAD bundle.
 source "$chip_project_root/.venv/bin/activate"
 unset chip_activation_file chip_java_prefix chip_make_prefix chip_project_root

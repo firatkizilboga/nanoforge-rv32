@@ -1,0 +1,37 @@
+diff --git a/arch/risc-v/src/litex/litex_mm_init.c b/arch/risc-v/src/litex/litex_mm_init.c
+index bfbedbbd..aba9e1c2 100644
+--- a/arch/risc-v/src/litex/litex_mm_init.c
++++ b/arch/risc-v/src/litex/litex_mm_init.c
+@@ -163,16 +163,11 @@ static void map_region(uintptr_t paddr, uintptr_t vaddr, size_t size,
+ {
+   uintptr_t endaddr;
+   uintptr_t pbase;
+-  int npages;
+-  int i;
+   int j;
+ 
+-  /* How many pages */
+-
+-  npages = (size + RV_MMU_PAGE_MASK) >> RV_MMU_PAGE_SHIFT;
+   endaddr = vaddr + size;
+ 
+-  for (i = 0; i < npages; i += RV_MMU_PAGE_ENTRIES)
++  while (vaddr < endaddr)
+     {
+       /* See if a L2 mapping exists ? */
+ 
+@@ -191,9 +186,12 @@ static void map_region(uintptr_t paddr, uintptr_t vaddr, size_t size,
+                   KMM_SPBASE_IDX, KMM_SPBASE, pbase, vaddr, MMU_UPGT_FLAGS);
+         }
+ 
+-      /* Then add the L2 mappings */
++      /* Stop at this L2 table's boundary before selecting the next table.
++       * A region need not start on a 4 MiB Sv32 boundary.
++       */
+ 
+-      for (j = 0; j < RV_MMU_PAGE_ENTRIES && vaddr < endaddr; j++)
++      for (j = (vaddr >> RV_MMU_PAGE_SHIFT) & (RV_MMU_PAGE_ENTRIES - 1);
++           j < RV_MMU_PAGE_ENTRIES && vaddr < endaddr; j++)
+         {
+           mmu_ln_setentry(KMM_PBASE_IDX, pbase, paddr, vaddr, mmuflags);
+           paddr += KMM_PAGE_SIZE;

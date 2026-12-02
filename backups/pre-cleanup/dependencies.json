@@ -1,0 +1,137 @@
+[
+  {
+    "path": "os/apps",
+    "head": "3c772ea35b9245972e18999828f7b533e6fc57cc",
+    "remotes": "origin\thttps://github.com/apache/nuttx-apps.git (fetch)\norigin\thttps://github.com/apache/nuttx-apps.git (push)\n",
+    "saved_diff": false,
+    "untracked": []
+  },
+  {
+    "path": "os/nuttx",
+    "head": "2b5c0de5e933281c209f954a63b99cf10c132346",
+    "remotes": "origin\thttps://github.com/apache/nuttx.git (fetch)\norigin\thttps://github.com/apache/nuttx.git (push)\n",
+    "saved_diff": true,
+    "untracked": []
+  },
+  {
+    "path": "os/nuttx/libs/libc/fdt/dtc",
+    "head": "039a99414e778332d8f9c04cbd3072e1dcc62798",
+    "remotes": "origin\thttps://github.com/dgibson/dtc.git (fetch)\norigin\thttps://github.com/dgibson/dtc.git (push)\n",
+    "saved_diff": false,
+    "untracked": []
+  },
+  {
+    "path": "third_party/pythondata-cpu-vexriscv-smp",
+    "head": "0b753ec77b18da33a056ff77c5b100309cfe6b59",
+    "remotes": "origin\thttps://github.com/litex-hub/pythondata-cpu-vexriscv_smp.git (fetch)\norigin\thttps://github.com/litex-hub/pythondata-cpu-vexriscv_smp.git (push)\n",
+    "saved_diff": false,
+    "untracked": [
+      "pythondata_cpu_vexriscv_smp/verilog/VexRiscvLitexSmpCluster_Cc1_Iw32Is4096Iy1_Dw32Ds4096Dy1_ITs4DTs4_Ood_Wm_Rvc.v"
+    ]
+  },
+  {
+    "path": "third_party/pythondata-cpu-vexriscv-smp/pythondata_cpu_vexriscv_smp/verilog/ext/VexRiscv",
+    "head": "03dc61d5817d330ae2a5715f31b37d17b5e1851d",
+    "remotes": "origin\thttps://github.com/SpinalHDL/VexRiscv.git (fetch)\norigin\thttps://github.com/SpinalHDL/VexRiscv.git (push)\n",
+    "saved_diff": false,
+    "untracked": []
+  },
+  {
+    "path": "third_party/pythondata-cpu-vexriscv-smp/pythondata_cpu_vexriscv_smp/verilog/ext/VexRiscv/src/test/resources/VexRiscvRegressionData",
+    "head": "539398c1481203a51115b5f1228ea961f0ac9bd3",
+    "remotes": "origin\thttps://github.com/SpinalHDL/VexRiscvRegressionData.git (fetch)\norigin\thttps://github.com/SpinalHDL/VexRiscvRegressionData.git (push)\n",
+    "saved_diff": false,
+    "untracked": []
+  },
+  {
+    "path": "third_party/pythondata-cpu-vexriscv-smp/pythondata_cpu_vexriscv_smp/verilog/ext/SpinalHDL",
+    "head": "90b7d8eeed46e20e102df498516ebe845c9e4a6e",
+    "remotes": "origin\thttps://github.com/SpinalHDL/SpinalHDL.git (fetch)\norigin\thttps://github.com/SpinalHDL/SpinalHDL.git (push)\n",
+    "saved_diff": false,
+    "untracked": []
+  },
+  {
+    "path": "third_party/pythondata-cpu-vexriscv-smp/pythondata_cpu_vexriscv_smp/verilog/ext/SpinalHDL/tester/src/test/python/cocotblib",
+    "head": "a98830423924fc89bfebae84cb802fc90d352602",
+    "remotes": "origin\thttps://github.com/SpinalHDL/CocotbLib.git (fetch)\norigin\thttps://github.com/SpinalHDL/CocotbLib.git (push)\n",
+    "saved_diff": false,
+    "untracked": []
+  },
+  {
+    "path": "third_party/pythondata-software-picolibc",
+    "head": "6a13ccce7c575b32c102dd9dc52178505b81fe39",
+    "remotes": "origin\thttps://github.com/litex-hub/pythondata-software-picolibc.git (fetch)\norigin\thttps://github.com/litex-hub/pythondata-software-picolibc.git (push)\n",
+    "saved_diff": false,
+    "untracked": []
+  },
+  {
+    "path": "third_party/pythondata-software-picolibc/pythondata_software_picolibc/data",
+    "head": "16ff442da4b92e28d0753fabed18ad4a15254498",
+    "remotes": "origin\thttps://github.com/litex-hub/picolibc (fetch)\norigin\thttps://github.com/litex-hub/picolibc (push)\n",
+    "saved_diff": false,
+    "untracked": []
+  },
+  {
+    "path": "third_party/litespi",
+    "head": "1efda7b0ffe48068239e9a3b559d29c94c83fcf2",
+    "remotes": "origin\thttps://github.com/litex-hub/litespi.git (fetch)\norigin\thttps://github.com/litex-hub/litespi.git (push)\n",
+    "saved_diff": false,
+    "untracked": []
+  },
+  {
+    "path": "third_party/micropython",
+    "head": "0fd6c573ea815774668bbb16b8e197c8822368b2",
+    "remotes": "origin\thttps://github.com/micropython/micropython.git (fetch)\norigin\thttps://github.com/micropython/micropython.git (push)\n",
+    "saved_diff": false,
+    "untracked": []
+  },
+  {
+    "path": "third_party/opensbi",
+    "head": "a9ce3ada56574fcdb5befae0395f2f3d33134f81",
+    "remotes": "origin\thttps://github.com/litex-hub/opensbi.git (fetch)\norigin\thttps://github.com/litex-hub/opensbi.git (push)\n",
+    "saved_diff": false,
+    "untracked": []
+  },
+  {
+    "path": "third_party/litex-boards",
+    "head": "e4307929c38a7d698c96c9a741af08ab1f2c183d",
+    "remotes": "origin\thttps://github.com/litex-hub/litex-boards.git (fetch)\norigin\thttps://github.com/litex-hub/litex-boards.git (push)\n",
+    "saved_diff": true,
+    "untracked": []
+  },
+  {
+    "path": "third_party/litedram",
+    "head": "c454a440ca94afd57bca148a0ba2af491325f0e6",
+    "remotes": "origin\thttps://github.com/enjoy-digital/litedram.git (fetch)\norigin\thttps://github.com/enjoy-digital/litedram.git (push)\n",
+    "saved_diff": false,
+    "untracked": []
+  },
+  {
+    "path": "third_party/migen",
+    "head": "4c2ae8dfeea37f235b52acb8166f12acaaae4f7c",
+    "remotes": "origin\thttps://github.com/m-labs/migen.git (fetch)\norigin\thttps://github.com/m-labs/migen.git (push)\n",
+    "saved_diff": false,
+    "untracked": []
+  },
+  {
+    "path": "third_party/litex",
+    "head": "b6ae9e0b227354aecffef5339d3e946f2395ac09",
+    "remotes": "origin\thttps://github.com/enjoy-digital/litex.git (fetch)\norigin\thttps://github.com/enjoy-digital/litex.git (push)\n",
+    "saved_diff": false,
+    "untracked": []
+  },
+  {
+    "path": "third_party/litesdcard",
+    "head": "17718d9258ac2dd62ac23e2eecd7ac613a050986",
+    "remotes": "origin\thttps://github.com/enjoy-digital/litesdcard.git (fetch)\norigin\thttps://github.com/enjoy-digital/litesdcard.git (push)\n",
+    "saved_diff": false,
+    "untracked": []
+  },
+  {
+    "path": "third_party/pythondata-software-compiler_rt",
+    "head": "6eb76609c9627bf26635e57c63fb22cda7115887",
+    "remotes": "origin\thttps://github.com/litex-hub/pythondata-software-compiler_rt.git (fetch)\norigin\thttps://github.com/litex-hub/pythondata-software-compiler_rt.git (push)\n",
+    "saved_diff": false,
+    "untracked": []
+  }
+]

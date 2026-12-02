@@ -1,0 +1,25 @@
+From: chip project
+Subject: [PATCH] nxglib: verify CPU-visible RGB565 bitmap rows after copying
+
+Desktop-only diagnostic: compare each copied row against its source before
+software cursor backup/draw. No allocation, logging, repair or drawing changes.
+This checks the CPU-visible framebuffer, not uncached SDRAM or HDMI DMA. The
+additional reads can affect timing; a clean count does not establish a fix.
+
+diff --git a/graphics/nxglib/fb/nxglib_copyrectangle.c b/graphics/nxglib/fb/nxglib_copyrectangle.c
+--- a/graphics/nxglib/fb/nxglib_copyrectangle.c
++++ b/graphics/nxglib/fb/nxglib_copyrectangle.c
+@@ -29,3 +29,4 @@
+ #include <nuttx/config.h>
++#include <chip_input_trace.h>
+ 
+ #include <stdint.h>
+@@ -164,4 +165,8 @@ void NXGL_FUNCNAME(nxgl_copyrectangle, NXGLIB_SUFFIX)
+       NXGL_MEMCPY((NXGL_PIXEL_T *)dline, (NXGL_PIXEL_T *)sline, width);
++#if NXGLIB_BITSPERPIXEL == 16
++      chip_fb_verify(dline, sline, width, dest->pt1.x,
++                     dest->pt2.y - rows);
++#endif
+ #endif
+       dline += deststride;
+       sline += srcstride;

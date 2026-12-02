@@ -1,0 +1,44 @@
+From: chip project
+Subject: [PATCH] nxwm: defer widget work in the desktop's descriptor context
+
+NX connection queue descriptors are task-group-local integers. Kernel LPWORK
+does not share the desktop's descriptor table and can send bitmap messages
+into the wrong queue, leaving the bitmap completion wait blocked. Use one
+desktop-owned pthread and a bounded nonblocking adapter queue. Preserve callback
+ordering; leave the NX listener free to deliver replies. Free rejected jobs.
+
+diff --git a/graphics/nxwm/src/cwindowmessenger.cxx b/graphics/nxwm/src/cwindowmessenger.cxx
+--- a/graphics/nxwm/src/cwindowmessenger.cxx
++++ b/graphics/nxwm/src/cwindowmessenger.cxx
+@@ -29,3 +29,4 @@
+ #include <nuttx/config.h>
+ #include <chip_input_trace.h>
++#include <chip_ui_worker.h>
+ 
+@@ -111,6 +112,7 @@ void CWindowMessenger::handleMouseEvent(FAR const struct nxgl_point_s *pos,
+-  int ret = work_queue(USRWORK, &state->work, &inputWorkCallback, state, 0);
++  int ret = chip_ui_queue(&inputWorkCallback, state);
+   if (ret < 0)
+     {
+       chip_trace_record(CHIP_TRACE_ERROR, ret, 0, -1, (uintptr_t)this);
+       gerr("ERROR: work_queue failed: %d\n", ret);
++      delete state;
+     }
+@@ -136,5 +138,7 @@ void CWindowMessenger::handleKeyboardEvent(void)
+-  int ret = work_queue(USRWORK, &state->work, &inputWorkCallback, state, 0);
++  int ret = chip_ui_queue(&inputWorkCallback, state);
+   if (ret < 0)
+     {
++      chip_trace_record(CHIP_TRACE_ERROR, ret, 0, -1, (uintptr_t)this);
+       gerr("ERROR: work_queue failed: %d\n", ret);
++      delete state;
+     }
+@@ -166,5 +170,7 @@ void CWindowMessenger::handleBlockedEvent(FAR void *arg)
+-  int ret = work_queue(USRWORK, &state->work, &destroyWorkCallback, state, 0);
++  int ret = chip_ui_queue(&destroyWorkCallback, state);
+   if (ret < 0)
+     {
++      chip_trace_record(CHIP_TRACE_ERROR, ret, 0, -1, (uintptr_t)this);
+       gerr("ERROR: work_queue failed: %d\n", ret);
++      delete state;
+     }

@@ -2,13 +2,17 @@
 
 ## Status
 
-All 12 upstream checkouts, their required submodules, and the Python dependencies
-are installed and passed verification after the user ran the setup helper in a
-normal terminal. The isolated `.venv` uses Python 3.10.4.
+The original 12 upstream checkouts, their required submodules, and the Python
+dependencies passed verification after the user ran the setup helper in a normal
+terminal. The isolated `.venv` uses Python 3.10.4. A thirteenth source dependency,
+DTC/libfdt 1.7.0, is now pinned for NuttX and still needs fetching.
 
 Host tools were subsequently installed from the user's normal terminal and
 passed their checks. An upstream BIOS and a cached-CPU FPGA bitstream have
-been built; see [bitstream results](bitstream.md). No custom RTL, OS patches,
+been built; see [bitstream results](bitstream.md). Reference OpenSBI also builds,
+and reference NuttX configuration resolves; its kernel build needs the new
+libfdt checkout. See [reference software builds](reference-build.md).
+No custom RTL, upstream OS patches,
 FPGA programming, or host routing changes have been made.
 
 The agent session still cannot resolve GitHub/Maven hosts, including after the

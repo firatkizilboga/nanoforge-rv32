@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+ifeq ($(CONFIG_CHIP_DESKTOP),y)
+CONFIGURED_APPS += $(APPDIR)/chip/desktop
+endif

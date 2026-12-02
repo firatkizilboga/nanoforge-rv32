@@ -1,0 +1,32 @@
+From: chip project
+Subject: [PATCH] readline: echo inserted characters and accept raw CR Enter
+
+The pinned reader only submits on LF and omits ordinary character echo.
+Unlike a serial TTY, NxTerm has no line discipline to map CR to LF or echo
+input. Restore these behaviors in the desktop-only generated apps workspace.
+
+diff --git a/system/readline/readline_common.c b/system/readline/readline_common.c
+--- a/system/readline/readline_common.c
++++ b/system/readline/readline_common.c
+@@ -1437,4 +1437,7 @@ ssize_t readline_common(FAR struct rl_common_s *vtbl, FAR char *buf,
+-      else if (ch == '\n')
++      else if (ch == '\n' || ch == '\r')
+         {
++#ifdef CONFIG_READLINE_ECHO
++          RL_PUTC(vtbl, '\n');
++#endif
+           return submit_line(buf, nch);
+         }
+@@ -1607,4 +1610,5 @@ ssize_t readline_common(FAR struct rl_common_s *vtbl, FAR char *buf,
+               buf[cursor] = (char)ch; nch++; cursor++;
+ #  ifdef CONFIG_READLINE_ECHO
++              RL_PUTC(vtbl, ch);
+               if (cursor < nch)
+                 {
+@@ -1616,3 +1620,6 @@ ssize_t readline_common(FAR struct rl_common_s *vtbl, FAR char *buf,
+ #else
+           buf[nch++] = ch;
++#  ifdef CONFIG_READLINE_ECHO
++          RL_PUTC(vtbl, ch);
++#  endif
+ #endif  /* CONFIG_READLINE_EDIT */

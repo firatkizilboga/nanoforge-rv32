@@ -1,0 +1,21 @@
+diff --git a/arch/risc-v/src/common/riscv_addrenv.c b/arch/risc-v/src/common/riscv_addrenv.c
+--- a/arch/risc-v/src/common/riscv_addrenv.c
++++ b/arch/risc-v/src/common/riscv_addrenv.c
+@@ -546,6 +546,17 @@ int up_addrenv_destroy(arch_addrenv_t *addrenv)
+       i = (ARCH_SPGTS < 2) ? vaddr / pgsize : 0;
+       for (; i < ENTRIES_PER_PGT; i++, vaddr += pgsize)
+         {
++          /* With two-level translation ptprev is the root table.  Entries
++           * copied from the kernel root reference shared supervisor tables
++           * (or large I/O leaves), not pages owned by this environment.
++           */
++
++          if (ARCH_SPGTS == 1 &&
++              ptprev[i] == ((uintptr_t *)g_kernel_mappings)[i])
++            {
++              continue;
++            }
++
+           ptlast = (uintptr_t *)riscv_pgvaddr(mmu_pte_to_paddr(ptprev[i]));
+           if (ptlast)
+             {

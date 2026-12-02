@@ -1,0 +1,55 @@
+From: chip project
+Subject: [PATCH] nxterm: trace accepted input, actual reads and completed output
+
+Desktop-only diagnostic hooks. No logging or blocking in the hooks; the
+independent input-health task prints counters. Preserve the driver behavior.
+
+diff --git a/graphics/nxterm/nxterm_kbdin.c b/graphics/nxterm/nxterm_kbdin.c
+--- a/graphics/nxterm/nxterm_kbdin.c
++++ b/graphics/nxterm/nxterm_kbdin.c
+@@ -42,3 +42,4 @@
+ #include "nxterm.h"
++#include <chip_input_trace.h>
+ 
+ #ifdef CONFIG_NXTERM_NXKBDIN
+@@ -90,3 +91,4 @@ ssize_t nxterm_read(FAR struct file *filep, FAR char *buffer, size_t len)
+   priv = (FAR struct nxterm_state_s *)filep->f_priv;
++  chip_trace_record(CHIP_TRACE_TERM_READ, len, 0, -1, (uintptr_t)priv);
+ 
+   /* Get exclusive access to the driver structure */
+@@ -212,3 +214,6 @@ errout_without_lock:
+ 
++  chip_trace_record(CHIP_TRACE_TERM_READ_BYTES, nread, 0, -1, (uintptr_t)priv);
++  if (nread < 0)
++    chip_trace_record(CHIP_TRACE_TERM_ERROR, nread, 0, -1, (uintptr_t)priv);
+   /* Return the number of characters actually read */
+ 
+@@ -406,3 +411,5 @@ void nxterm_kbdin(NXTERM handle, FAR const uint8_t *buffer, uint8_t buflen)
+   /* Was anything written? */
+ 
++  chip_trace_record(CHIP_TRACE_TERM_KBD_BYTES, nwritten, buflen, -1,
++                    (uintptr_t)priv);
+   if (nwritten > 0)
+diff --git a/graphics/nxterm/nxterm_driver.c b/graphics/nxterm/nxterm_driver.c
+--- a/graphics/nxterm/nxterm_driver.c
++++ b/graphics/nxterm/nxterm_driver.c
+@@ -33,2 +33,3 @@
+ #include <nuttx/config.h>
++#include <chip_input_trace.h>
+ 
+@@ -208,7 +209,8 @@ static ssize_t nxterm_write(FAR struct file *filep,
+   DEBUGASSERT(filep->f_priv != NULL);
+   priv = (FAR struct nxterm_state_s *)filep->f_priv;
++  chip_trace_record(CHIP_TRACE_TERM_WRITE, buflen, 0, -1, (uintptr_t)priv);
+ 
+   /* Get exclusive access */
+ 
+   ret = nxmutex_lock(&priv->lock);
+   if (ret < 0)
+@@ -300,5 +303,6 @@ static ssize_t nxterm_write(FAR struct file *filep,
+   nxterm_showcursor(priv);
+   nxmutex_unlock(&priv->lock);
++  chip_trace_record(CHIP_TRACE_TERM_WRITE_DONE, buflen, 0, -1, (uintptr_t)priv);
+   return (ssize_t)buflen;
+ }
+ 

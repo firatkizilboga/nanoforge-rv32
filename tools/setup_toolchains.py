@@ -72,7 +72,7 @@ def install_archive(item):
 
 def tool_environment():
     env = os.environ.copy()
-    directories = [ROOT / ".venv/bin", TOOLS / "riscv/bin",
+    directories = [ROOT / ".venv/bin", TOOLS / "riscv/bin", TOOLS / "host/bin",
                    TOOLS / "oss-cad-suite/bin", TOOLS / "sbt/bin"]
     env["PATH"] = os.pathsep.join(str(path) for path in directories) + os.pathsep + env["PATH"]
     if shutil.which("brew"):
@@ -94,7 +94,8 @@ def check_tools(manifest):
         installed = installed and json.loads(stamp.read_text()) == item
         print(f"{'OK' if installed else 'MISSING'} {item['name']} {item['version']}")
         ready = ready and installed
-    probes = [("gmake", "--version"), ("riscv-none-elf-gcc", "--version"),
+    probes = [("gmake", "--version"), ("flock", "--version"),
+              ("genromfs", "-h"), ("riscv-none-elf-gcc", "--version"),
               ("yosys", "-V"), ("nextpnr-himbaechel", "--version"),
               ("gowin_pack", "--help"), ("openFPGALoader", "--version"),
               ("verilator", "--version"), ("java", "-version")]
@@ -151,6 +152,7 @@ def main():
     DOWNLOADS.mkdir(exist_ok=True)
     for item in manifest["archives"]:
         install_archive(item)
+    run(sys.executable, ROOT / "tools/setup_romfs.py")
     ready = check_tools(manifest)
     if ready:
         print("Toolchains ready. Run: source tools/activate.sh")

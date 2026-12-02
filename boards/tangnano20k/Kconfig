@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: Apache-2.0
+if ARCH_BOARD_CUSTOM
+
+config NANO_GUI
+	bool "Nano HDMI framebuffer and NX console"
+	default n
+
+config LITEX_APPLICATION_RAMDISK
+	bool "Register the externally loaded application ROMFS"
+	depends on BUILD_KERNEL
+	default y
+
+endif

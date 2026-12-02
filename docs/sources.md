@@ -8,6 +8,7 @@ inputs explicit; it does not establish their build or boot compatibility.
 | --- | --- | --- |
 | NuttX | https://github.com/apache/nuttx | OS, network stack, device drivers |
 | NuttX applications | https://github.com/apache/nuttx-apps | NSH and application examples |
+| DTC / libfdt | https://github.com/dgibson/dtc | NuttX's required libfdt sources, pinned to v1.7.0 |
 | LiteX | https://github.com/enjoy-digital/litex | SoC integration and build framework |
 | LiteX boards | https://github.com/litex-hub/litex-boards | Nano 20K platform and target |
 | VexRiscv | https://github.com/SpinalHDL/VexRiscv | CPU implementation |

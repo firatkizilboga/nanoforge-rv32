@@ -1,0 +1,40 @@
+diff --git a/litex_boards/targets/sipeed_tang_nano_20k.py b/litex_boards/targets/sipeed_tang_nano_20k.py
+index 64eb35c..439cd5b 100755
+--- a/litex_boards/targets/sipeed_tang_nano_20k.py
++++ b/litex_boards/targets/sipeed_tang_nano_20k.py
+@@ -76,11 +76,14 @@ class BaseSoC(SoCCore):
+         with_spi_flash       = False,
+         with_video_terminal  = False,
+         with_video_colorbars = False,
++        with_video_framebuffer = False,
++        video_framebuffer_base = 0x40600000,
++        video_framebuffer_fifo_depth = 4096,
+         **kwargs):
+ 
+         platform = sipeed_tang_nano_20k.Platform(toolchain=toolchain)
+ 
+-        with_hdmi = with_video_terminal or with_video_colorbars
++        with_hdmi = with_video_terminal or with_video_colorbars or with_video_framebuffer
+ 
+         # CRG --------------------------------------------------------------------------------------
+         self.crg = _CRG(platform, sys_clk_freq, with_hdmi=with_hdmi)
+@@ -116,7 +119,7 @@ class BaseSoC(SoCCore):
+             self.add_sdram("sdram",
+                 phy           = self.sdrphy,
+                 module        = M12L64322A(sys_clk_freq, "1:1"), # FIXME.
+-                l2_cache_size = 128,
++                l2_cache_size = 0 if with_video_framebuffer else 128,
+             )
+ 
+         # Video ------------------------------------------------------------------------------------
+@@ -126,6 +129,10 @@ class BaseSoC(SoCCore):
+                 self.add_video_terminal(phy=self.videophy, timings="640x480@60Hz", clock_domain="hdmi")
+             if with_video_colorbars:
+                 self.add_video_colorbars(phy=self.videophy, timings="640x480@60Hz", clock_domain="hdmi")
++            if with_video_framebuffer:
++                self.add_video_framebuffer(phy=self.videophy, timings="640x480@60Hz",
++                    clock_domain="hdmi", format="rgb565", base=video_framebuffer_base,
++                    fifo_depth=video_framebuffer_fifo_depth)
+ 
+         # Leds -------------------------------------------------------------------------------------
+         if with_led_chaser:

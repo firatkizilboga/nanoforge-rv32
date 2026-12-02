@@ -1,0 +1,1 @@
+Dependency working-tree snapshots before local disk cleanup. Apply each binary patch to the matching repository at the HEAD in dependencies.json; restore files under untracked/ to their corresponding paths. Patches may overlap the maintained patches/ directory; inspect before applying. nuttx.config records the last local NuttX configuration.

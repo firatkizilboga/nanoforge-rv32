@@ -1,0 +1,22 @@
+diff --git a/arch/risc-v/src/litex/litex_mm_init.c b/arch/risc-v/src/litex/litex_mm_init.c
+--- a/arch/risc-v/src/litex/litex_mm_init.c
++++ b/arch/risc-v/src/litex/litex_mm_init.c
+@@ -255,6 +255,18 @@ void litex_kernel_mappings(void)
+ 
+   binfo("map the page pool\n");
+   map_region(PGPOOL_START, PGPOOL_START, PGPOOL_SIZE, MMU_KDATA_FLAGS);
++
++  /* Board-reserved images must stay accessible without entering a heap. */
++
++#ifdef LITEX_BOARD_ROMFS_START
++  map_region(LITEX_BOARD_ROMFS_START, LITEX_BOARD_ROMFS_START,
++             LITEX_BOARD_ROMFS_SIZE, MMU_KDATA_FLAGS & ~PTE_W);
++#endif
++
++#ifdef LITEX_BOARD_FDT_START
++  map_region(LITEX_BOARD_FDT_START, LITEX_BOARD_FDT_START,
++             LITEX_BOARD_FDT_SIZE, MMU_KDATA_FLAGS & ~PTE_W);
++#endif
+ }
+ 
+ /****************************************************************************

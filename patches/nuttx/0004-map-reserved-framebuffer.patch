@@ -1,0 +1,15 @@
+diff --git a/arch/risc-v/src/litex/litex_mm_init.c b/arch/risc-v/src/litex/litex_mm_init.c
+--- a/arch/risc-v/src/litex/litex_mm_init.c
++++ b/arch/risc-v/src/litex/litex_mm_init.c
+@@ -239,6 +239,11 @@ void litex_kernel_mappings(void)
+   mmu_ln_map_region(1, PGT_L1_VBASE, MMU_IO_BASE, MMU_IO_BASE,
+                     MMU_IO_SIZE, MMU_IO_FLAGS);
+ 
++
++#ifdef LITEX_BOARD_FB_START
++  map_region(LITEX_BOARD_FB_START, LITEX_BOARD_FB_START,
++             LITEX_BOARD_FB_SIZE, MMU_KDATA_FLAGS);
++#endif
+   /* Map the kernel text and data for L2 */
+ 
+   binfo("map kernel text\n");

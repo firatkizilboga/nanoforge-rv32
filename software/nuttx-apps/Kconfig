@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: MIT
+menu "FPGA computer applications"
+config CHIP_DESKTOP
+	bool "Nano NxWM desktop and framed UART input"
+	depends on NXWM && NXTERM_NXKBDIN && NX_XYINPUT && NX_KBD
+	default n
+
+config CHIP_MICROPYTHON
+	bool "Built-in MicroPython embed port"
+	depends on BUILD_FLAT
+	default n
+endmenu

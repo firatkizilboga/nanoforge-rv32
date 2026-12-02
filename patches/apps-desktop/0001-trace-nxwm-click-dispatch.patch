@@ -1,0 +1,63 @@
+From: chip project
+Subject: [PATCH] nxwm: add nonblocking click-dispatch bring-up counters
+
+Temporary desktop-only instrumentation. Original callback/worker/widget
+behavior is retained. The project health task prints counters outside NX.
+
+diff --git a/graphics/nxwidgets/src/ccallback.cxx b/graphics/nxwidgets/src/ccallback.cxx
+--- a/graphics/nxwidgets/src/ccallback.cxx
++++ b/graphics/nxwidgets/src/ccallback.cxx
+@@ -39,2 +39,3 @@
+ #include <nuttx/debug.h>
++#include <chip_input_trace.h>
+ 
+@@ -230,3 +231,5 @@ void CCallback::newMouseEvent(NXHANDLE hwnd,
+   // Just forward the callback to the CWidgetControl::newMouseEvent method
+ 
++  chip_trace_record(CHIP_TRACE_WINDOW, pos->x, pos->y, buttons,
++                    (uintptr_t)hwnd);
+   This->m_widgetControl->newMouseEvent(pos, buttons);
+diff --git a/graphics/nxwm/src/cwindowmessenger.cxx b/graphics/nxwm/src/cwindowmessenger.cxx
+--- a/graphics/nxwm/src/cwindowmessenger.cxx
++++ b/graphics/nxwm/src/cwindowmessenger.cxx
+@@ -30,2 +30,3 @@
+ #include <nuttx/config.h>
++#include <chip_input_trace.h>
+ 
+@@ -111,7 +112,12 @@ void CWindowMessenger::handleMouseEvent(FAR const struct nxgl_point_s *pos,
+   int ret = work_queue(USRWORK, &state->work, &inputWorkCallback, state, 0);
+   if (ret < 0)
+     {
++      chip_trace_record(CHIP_TRACE_ERROR, ret, 0, -1, (uintptr_t)this);
+       gerr("ERROR: work_queue failed: %d\n", ret);
+     }
++  else
++    {
++      chip_trace_record(CHIP_TRACE_QUEUE, pos->x, pos->y, buttons, (uintptr_t)this);
++    }
+ }
+ #endif
+@@ -170,4 +176,6 @@ void CWindowMessenger::inputWorkCallback(FAR void *arg)
+   work_state_t *state = (work_state_t*)arg;
++  chip_trace_record(CHIP_TRACE_WORK_START, 0, 0, -1, (uintptr_t)state->windowMessenger);
+   state->windowMessenger->pollEvents();
++  chip_trace_record(CHIP_TRACE_WORK_DONE, 0, 0, -1, (uintptr_t)state->windowMessenger);
+   delete state;
+ }
+diff --git a/graphics/nxwm/src/ctaskbar.cxx b/graphics/nxwm/src/ctaskbar.cxx
+--- a/graphics/nxwm/src/ctaskbar.cxx
++++ b/graphics/nxwm/src/ctaskbar.cxx
+@@ -30,2 +30,3 @@
+ #include <nuttx/config.h>
++#include <chip_input_trace.h>
+ 
+@@ -1417,3 +1418,4 @@ void CTaskbar::handleActionEvent(const NXWidgets::CWidgetEventArgs &e)
+ {
++  chip_trace_record(CHIP_TRACE_ACTION, 0, 0, -1, (uintptr_t)this);
+   // Was a n ICON clicked?
+ 
+@@ -1426,3 +1428,4 @@ void CTaskbar::handleActionEvent(const NXWidgets::CWidgetEventArgs &e)
+       if (image->isClicked())
+         {
++          chip_trace_record(CHIP_TRACE_HIT, 0, 0, -1, (uintptr_t)image);
+           // Was the icon minimized

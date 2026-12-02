@@ -1,0 +1,22 @@
+From: chip project
+Subject: [PATCH] nx: initialize all three cursor colors in the server message
+
+The pinned client copies color1 three times, leaving color2 and color3 as
+uninitialized stack bytes. Copy the intended fields. This affects cursor
+colors only; it is not a fix for the reported NxTerm character corruption.
+Applied only in the generated desktop workspace; original source is retained.
+
+diff --git a/libs/libnx/nxmu/nx_cursor.c b/libs/libnx/nxmu/nx_cursor.c
+--- a/libs/libnx/nxmu/nx_cursor.c
++++ b/libs/libnx/nxmu/nx_cursor.c
+@@ -119,8 +119,8 @@ int nxcursor_setimage(NXHANDLE hnd, FAR const struct nx_cursorimage_s *image)
+   outmsg.image.image  = image->image;  /* The user pointer is sent, no data */
+ 
+   nxgl_colorcopy(outmsg.image.color1, image->color1);
+-  nxgl_colorcopy(outmsg.image.color1, image->color1);
+-  nxgl_colorcopy(outmsg.image.color1, image->color1);
++  nxgl_colorcopy(outmsg.image.color2, image->color2);
++  nxgl_colorcopy(outmsg.image.color3, image->color3);
+ 
+   /* We will finish the teardown upon receipt of the DISCONNECTED message */
+ 

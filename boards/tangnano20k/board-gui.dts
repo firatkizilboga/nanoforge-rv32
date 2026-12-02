@@ -1,0 +1,20 @@
+/include/ "board.dts"
+
+/* Keep the UART profile intact. GUI sacrifices 1 MiB of ROMFS reservation
+ * for a framebuffer excluded from the application page pool and heaps. */
+/ {
+    model = "Tang Nano 20K NuttX VexRiscv-SMP HDMI";
+    reserved-memory {
+        romfs@40500000 { reg = <0x40500000 0x00100000>; };
+        framebuffer@40600000 { reg = <0x40600000 0x00100000>; };
+    };
+    framebuffer@40600000 {
+        compatible = "simple-framebuffer";
+        reg = <0x40600000 0x00096000>;
+        width = <640>;
+        height = <480>;
+        stride = <1280>;
+        format = "r5g6b5";
+        status = "okay";
+    };
+};

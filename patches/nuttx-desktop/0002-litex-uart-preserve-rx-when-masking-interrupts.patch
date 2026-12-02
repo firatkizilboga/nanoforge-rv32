@@ -1,0 +1,36 @@
+From: chip project
+Subject: [PATCH] litex: do not pop UART RX data when changing interrupt masks
+
+The LiteX UART uses ev.rx.clear to advance the RX FIFO (rx_fifo_rx_we=False).
+Acknowledging all pending events in rxint/txint therefore drops an unread byte.
+Masking RX requires no acknowledge; TX-only actions may acknowledge TX only.
+Leave the RX acknowledge in up_receive, after sampling RXTX.
+
+diff --git a/arch/risc-v/src/litex/litex_serial.c b/arch/risc-v/src/litex/litex_serial.c
+--- a/arch/risc-v/src/litex/litex_serial.c
++++ b/arch/risc-v/src/litex/litex_serial.c
+@@ -505,4 +505,6 @@ static void up_rxint(struct uart_dev_s *dev, bool enable)
+-  putreg8(getreg8(LITEX_CONSOLE_BASE + UART_EV_PENDING_OFFSET), \
+-                    LITEX_CONSOLE_BASE + UART_EV_PENDING_OFFSET);
++  /* Clearing RX pending also pops the LiteX RX FIFO. Only up_receive()
++   * may do that, after reading the byte. Changing a mask must not consume
++   * any receive data.
++   */
+   up_serialout(priv, UART_EV_ENABLE_OFFSET, priv->im);
+ 
+@@ -567,4 +569,5 @@ static void up_txint(struct uart_dev_s *dev, bool enable)
+-      putreg8(getreg8(LITEX_CONSOLE_BASE + UART_EV_PENDING_OFFSET), \
+-                        LITEX_CONSOLE_BASE + UART_EV_PENDING_OFFSET);
++      /* Acknowledge TX only: acknowledging RX would discard an unread byte. */
++
++      putreg8(UART_EV_TX, LITEX_CONSOLE_BASE + UART_EV_PENDING_OFFSET);
+       up_serialout(priv, UART_EV_ENABLE_OFFSET, priv->im);
+ 
+@@ -584,4 +587,5 @@ static void up_txint(struct uart_dev_s *dev, bool enable)
+-      putreg8(getreg8(LITEX_CONSOLE_BASE + UART_EV_PENDING_OFFSET), \
+-                        LITEX_CONSOLE_BASE + UART_EV_PENDING_OFFSET);
++      /* Do not acknowledge RX while disabling TX interrupts either. */
++
++      putreg8(UART_EV_TX, LITEX_CONSOLE_BASE + UART_EV_PENDING_OFFSET);
+       up_serialout(priv, UART_EV_ENABLE_OFFSET, priv->im);
+     }

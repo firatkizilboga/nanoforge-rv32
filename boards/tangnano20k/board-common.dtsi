@@ -1,0 +1,79 @@
+/ {
+    compatible = "sipeed,tang-nano-20k", "litex,soc";
+    model = "Tang Nano 20K NuttX VexRiscv-SMP";
+    #address-cells = <1>;
+    #size-cells = <1>;
+    chosen { stdout-path = "/soc/serial@f0003000:115200n8"; };
+    cpus {
+        #address-cells = <1>;
+        #size-cells = <0>;
+        timebase-frequency = <48000000>;
+        cpu@0 {
+            device_type = "cpu";
+            compatible = "riscv";
+            reg = <0>;
+            status = "okay";
+            riscv,isa = "rv32imac_zicsr_zifencei";
+            mmu-type = "riscv,sv32";
+            clock-frequency = <48000000>;
+            i-cache-size = <4096>;
+            d-cache-size = <4096>;
+            cpu_intc: interrupt-controller {
+                compatible = "riscv,cpu-intc";
+                interrupt-controller;
+                #interrupt-cells = <1>;
+                #address-cells = <0>;
+            };
+        };
+    };
+    memory@40000000 {
+        device_type = "memory";
+        reg = <0x40000000 0x00800000>;
+    };
+    reserved-memory {
+        #address-cells = <1>;
+        #size-cells = <1>;
+        ranges;
+        romfs@40500000 { reg = <0x40500000 0x00200000>; };
+        opensbi@40700000 { reg = <0x40700000 0x000f0000>; no-map; };
+        fdt@407f0000 { reg = <0x407f0000 0x00010000>; };
+    };
+    soc {
+        compatible = "simple-bus";
+        #address-cells = <1>;
+        #size-cells = <1>;
+        ranges;
+        interrupt-parent = <&plic>;
+        controller@f0000800 {
+            compatible = "litex,soc-controller";
+            reg = <0xf0000800 0xc>;
+        };
+        serial@f0003000 {
+            compatible = "litex,liteuart";
+            reg = <0xf0003000 0x20>;
+            interrupts = <1>;
+            current-speed = <115200>;
+            status = "okay";
+        };
+        timer@f0002800 {
+            compatible = "litex,timer";
+            reg = <0xf0002800 0x20>;
+            interrupts = <2>;
+            clock-frequency = <48000000>;
+        };
+        clint@f0010000 {
+            compatible = "riscv,clint0";
+            reg = <0xf0010000 0x10000>;
+            interrupts-extended = <&cpu_intc 3 &cpu_intc 7>;
+        };
+        plic: interrupt-controller@f0c00000 {
+            compatible = "riscv,plic0";
+            reg = <0xf0c00000 0x400000>;
+            interrupt-controller;
+            #interrupt-cells = <1>;
+            #address-cells = <0>;
+            riscv,ndev = <3>;
+            interrupts-extended = <&cpu_intc 11 &cpu_intc 9>;
+        };
+    };
+};

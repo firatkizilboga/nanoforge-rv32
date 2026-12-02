@@ -1,0 +1,20 @@
+/dts-v1/;
+/memreserve/ 0x40600000 0x00200000;
+/include/ "board-common.dtsi"
+
+/ {
+    model = "Tang Nano 20K NuttX flat NX/NxTerm";
+    reserved-memory {
+        /delete-node/ romfs@40500000;
+        framebuffer@40600000 { reg = <0x40600000 0x00100000>; };
+    };
+    framebuffer@40600000 {
+        compatible = "simple-framebuffer";
+        reg = <0x40600000 0x00096000>;
+        width = <640>;
+        height = <480>;
+        stride = <1280>;
+        format = "r5g6b5";
+        status = "okay";
+    };
+};

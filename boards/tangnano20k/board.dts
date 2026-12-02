@@ -1,0 +1,3 @@
+/dts-v1/;
+/memreserve/ 0x40500000 0x00300000;
+/include/ "board-common.dtsi"
