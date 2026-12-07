@@ -1,8 +1,8 @@
-# chip
+# NanoForge RV32
 
-A small FPGA computer built from existing hardware IP, running Apache NuttX
-with loadable applications and a shared UART connection for its shell and
-networking.
+NanoForge RV32 runs Apache NuttX on a Tang Nano 20K FPGA with a LiteX SoC
+and an MMU-equipped VexRiscv RV32IMAC core. On the board, the kernel boots
+to a UART shell and runs a separately loaded C program.
 
 ## Project decisions
 
@@ -32,7 +32,8 @@ MMU process isolation. See [GUI build and loading instructions](docs/gui.md).
 The fullscreen terminal has produced visible HDMI output, with intermittent
 text corruption still unresolved. A separate NxWM desktop build adds the
 native launcher/calculator, framed laptop mouse/keyboard input and built-in
-MicroPython. It has not been tested on the board. See [desktop instructions](docs/desktop.md).
+MicroPython. On-board tests confirmed launcher clicks, keyboard input, and shell command
+execution. Text corruption remains under investigation. See [desktop instructions](docs/desktop.md).
 
 Upstream sources and Python dependencies have been fetched and checked in an
 isolated `.venv`. Host build tools are installed; setup/check commands are:
